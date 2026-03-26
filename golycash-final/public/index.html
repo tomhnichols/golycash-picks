@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gol y Cash Picks — Información que vale dinero</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0A1628;--navy-l:#122240;--blue:#1A4FA0;--blue-l:#2E6FCC;--blue-ll:#6A9FD8;--blue-lll:#A8C4E8;
+  --black:#030508;--dark:#060A10;--card:#0A0F1A;--card2:#0D1420;
+  --white:#EEF2F8;--gray:#5A6E84;--gray-l:#8AA0B8;
+  --green:#2ECC71;--green-d:#148A3D;
+  --silver:#9EB4CC;--gold:#C9943A;--gold-l:#E8B84A;--gold-ll:#F5D070;
+  --diamond:#5BB8D4;--diamond-l:#88D4EC;
+  --tg:#229ED9;--tg-d:#1A7FA8;
+  --border:rgba(26,79,160,.18);
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Barlow',sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:2px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:68px;background:rgba(3,5,8,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo img{width:36px;height:36px;border-radius:50%;border:1px solid rgba(26,79,160,.4)}
+.nav-logo-text{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--white)}
+.nav-logo-text em{font-style:italic;color:var(--blue-ll)}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{color:var(--gray-l);text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-size:.8rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--blue-ll)}
+.nav-cta{background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff!important;padding:7px 18px;border-radius:4px}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--blue-ll);transition:all .3s}
+
+/* ── HERO ── */
+#inicio{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:90px 24px 70px}
+#stadium-canvas{position:absolute;inset:0;width:100%;height:100%}
+.ov-dark{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,5,8,.93) 0%,rgba(3,5,8,.62) 45%,rgba(3,5,8,.94) 100%);z-index:1}
+.ov-blue{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 58%,rgba(10,22,40,.55) 0%,transparent 75%);z-index:2}
+.ov-vignette{position:absolute;inset:0;background:radial-gradient(ellipse 100% 100% at 50% 50%,transparent 30%,rgba(3,5,8,.8) 100%);z-index:2}
+.ov-grid{position:absolute;inset:0;z-index:2;background-image:linear-gradient(rgba(26,79,160,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(26,79,160,.025) 1px,transparent 1px);background-size:80px 80px;-webkit-mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,black 10%,transparent 100%);mask-image:radial-gradient(ellipse 75% 75% at 50% 50%,black 10%,transparent 100%)}
+#particles{position:absolute;inset:0;z-index:3;pointer-events:none}
+.hero-content{position:relative;z-index:10;text-align:center;max-width:880px;width:100%}
+.logo-row{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:32px}
+.logo-ring{width:78px;height:78px;border-radius:50%;border:1.5px solid rgba(26,79,160,.5);box-shadow:0 0 0 6px rgba(10,22,40,.6),0 0 32px rgba(26,79,160,.2);overflow:hidden;flex-shrink:0}
+.logo-ring img{width:100%;height:100%;object-fit:cover}
+.logo-text-col{text-align:left}
+.brand-name{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:700;color:var(--white);line-height:1.05}
+.brand-name em{font-style:italic;color:var(--blue-ll);font-weight:400}
+.brand-tag{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:400;letter-spacing:4px;text-transform:uppercase;color:var(--gray);margin-top:5px}
+.live-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(10,22,40,.7);border:1px solid rgba(26,79,160,.35);color:var(--blue-lll);padding:6px 18px;border-radius:30px;font-family:'Barlow Condensed',sans-serif;font-size:.73rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:24px;backdrop-filter:blur(8px)}
+.live-dot{width:6px;height:6px;background:var(--green);border-radius:50%;box-shadow:0 0 6px var(--green);animation:lp 1.6s ease-in-out infinite}
+@keyframes lp{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.6)}}
+.eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:clamp(.78rem,1.8vw,.95rem);font-weight:300;letter-spacing:7px;text-transform:uppercase;color:var(--gray-l);margin-bottom:14px;opacity:.7}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,8.5vw,7rem);line-height:.93;letter-spacing:-1px;margin-bottom:12px}
+.t-gol{font-weight:900;color:var(--white)}
+.t-y{font-weight:400;font-style:italic;color:rgba(255,255,255,.22);font-size:.62em;margin:0 6px}
+.t-cash{font-weight:700;font-style:italic;background:linear-gradient(145deg,var(--blue-lll) 0%,var(--blue-ll) 50%,var(--blue-l) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.t-picks{display:block;font-family:'Barlow Condensed',sans-serif;font-size:clamp(.9rem,2.5vw,1.7rem);font-weight:300;letter-spacing:10px;text-transform:uppercase;color:var(--gray-l);margin-top:8px;-webkit-text-fill-color:var(--gray-l)}
+.divider{display:flex;align-items:center;justify-content:center;gap:16px;margin:18px auto 24px;opacity:.5}
+.divider::before,.divider::after{content:'';flex:1;max-width:90px;height:1px;background:linear-gradient(90deg,transparent,rgba(26,79,160,.7))}
+.divider::after{background:linear-gradient(90deg,rgba(26,79,160,.7),transparent)}
+.divider span{font-family:'Playfair Display',serif;font-size:.8rem;font-style:italic;color:var(--blue-ll);letter-spacing:2px}
+.hero-slogan{font-family:'Playfair Display',serif;font-size:clamp(.95rem,2.2vw,1.2rem);font-style:italic;color:var(--gray-l);margin-bottom:10px;line-height:1.65}
+.hero-slogan strong{color:var(--blue-l);font-style:normal;font-weight:600}
+.hero-sub{font-size:.85rem;color:var(--gray);font-weight:300;letter-spacing:1.5px;margin-bottom:40px}
+.hero-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+.btn-vip{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(145deg,var(--blue-l),var(--blue));color:var(--white);font-family:'Barlow Condensed',sans-serif;font-size:.93rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:15px 38px;border-radius:3px;border:1px solid rgba(106,159,216,.25);cursor:pointer;text-decoration:none;box-shadow:0 0 35px rgba(26,79,160,.35),0 4px 20px rgba(0,0,0,.6);transition:all .25s;position:relative;overflow:hidden}
+.btn-vip::after{content:'';position:absolute;top:0;left:-100%;width:55%;height:100%;background:linear-gradient(90deg,transparent,rgba(168,196,232,.1),transparent);transition:left .6s}
+.btn-vip:hover{transform:translateY(-3px);box-shadow:0 0 50px rgba(26,79,160,.5),0 8px 30px rgba(0,0,0,.6)}
+.btn-vip:hover::after{left:150%}
+.btn-free{display:inline-flex;align-items:center;gap:10px;background:rgba(6,10,16,.6);color:var(--blue-lll);font-family:'Barlow Condensed',sans-serif;font-size:.93rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:14px 36px;border-radius:3px;border:1px solid rgba(26,79,160,.35);cursor:pointer;text-decoration:none;backdrop-filter:blur(10px);transition:all .25s}
+.btn-free:hover{background:rgba(26,79,160,.15);border-color:var(--blue);transform:translateY(-3px)}
+.cupos-wrap{display:flex;justify-content:center;margin-bottom:44px}
+.cupos-box{background:rgba(3,5,8,.8);border:1px solid rgba(26,79,160,.25);border-radius:10px;padding:22px 36px;backdrop-filter:blur(24px);display:flex;flex-direction:column;align-items:center;gap:10px;min-width:340px;position:relative;overflow:hidden}
+.cupos-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(26,79,160,.8),rgba(46,111,204,.4),transparent)}
+.cupos-header{display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gray)}
+.cupos-ping{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 8px var(--green);animation:lp 1.6s ease-in-out infinite}
+.cupos-counter{display:flex;align-items:baseline;gap:8px}
+.cupos-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;background:linear-gradient(145deg,var(--blue-lll),var(--blue-ll));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.cupos-sep{font-family:'Barlow Condensed',sans-serif;font-size:.95rem;color:var(--gray);font-weight:300;letter-spacing:2px}
+.cupos-tot{font-family:'Playfair Display',serif;font-size:2rem;font-weight:400;color:rgba(255,255,255,.15)}
+.cupos-sub{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray)}
+.cupos-track{width:100%;height:4px;background:rgba(255,255,255,.05);border-radius:2px;overflow:hidden}
+.cupos-fill{height:100%;background:linear-gradient(90deg,var(--navy-l),var(--blue-l),var(--blue-ll));border-radius:2px}
+.cupos-msg{font-family:'Playfair Display',serif;font-size:.8rem;font-style:italic;color:var(--blue-ll);opacity:.75}
+.hero-stats{display:flex;justify-content:center;gap:0;border:1px solid rgba(26,79,160,.15);border-radius:8px;overflow:hidden;backdrop-filter:blur(14px);background:rgba(3,5,8,.55)}
+.stat{flex:1;padding:18px 20px;text-align:center;border-right:1px solid rgba(26,79,160,.1)}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;background:linear-gradient(145deg,var(--blue-lll),var(--blue-ll));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;display:block}
+.stat-l{font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-top:5px;display:block}
+.scroll-hint{position:absolute;bottom:82px;left:50%;transform:translateX(-50%);z-index:10;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.28}
+.scroll-hint span{font-family:'Barlow Condensed',sans-serif;font-size:.58rem;letter-spacing:4px;text-transform:uppercase;color:var(--gray-l)}
+.scroll-arr{width:14px;height:14px;border-right:1px solid var(--gray-l);border-bottom:1px solid var(--gray-l);transform:rotate(45deg);animation:sb 1.6s ease-in-out infinite}
+@keyframes sb{0%,100%{transform:rotate(45deg) translate(0,0);opacity:.25}50%{transform:rotate(45deg) translate(3px,3px);opacity:1}}
+.ticker{overflow:hidden;background:linear-gradient(90deg,var(--navy),var(--navy-l),var(--blue),var(--navy-l),var(--navy));padding:9px 0;position:absolute;bottom:0;left:0;right:0;z-index:10;border-top:1px solid rgba(26,79,160,.3)}
+.ticker-inner{display:flex;animation:tick 42s linear infinite;width:max-content}
+.ticker-item{font-family:'Barlow Condensed',sans-serif;font-size:.76rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(200,220,245,.85);padding:0 38px;white-space:nowrap}
+.ticker-item::before{content:'◈  ';color:var(--blue-ll);font-size:.55rem}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ── SECTIONS ── */
+section{padding:100px 32px}
+.sec-label{display:block;font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--blue-ll);margin-bottom:12px;text-align:center}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;text-align:center;line-height:1.05;margin-bottom:10px}
+.sec-title em{font-style:italic;color:var(--blue-ll)}
+.sec-desc{font-size:.9rem;color:var(--gray-l);font-weight:300;text-align:center;max-width:560px;margin:0 auto 52px;line-height:1.7}
+
+/* ── STAKAZ ── */
+#stakaz{background:var(--dark)}
+.how-row{display:flex;justify-content:center;gap:0;max-width:700px;margin:0 auto 60px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:rgba(6,10,16,.7);backdrop-filter:blur(12px)}
+.how-step{flex:1;padding:22px 16px;text-align:center;border-right:1px solid var(--border)}
+.how-step:last-child{border-right:none}
+.how-num{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--blue-l);line-height:1;display:block;margin-bottom:6px}
+.how-label{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--white);margin-bottom:4px}
+.how-sub{font-size:.72rem;color:var(--gray-l);font-weight:300;line-height:1.4}
+.tiers-row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:60px}
+.tier-card{width:300px;border-radius:14px;overflow:hidden;position:relative;transition:transform .3s,box-shadow .3s}
+.tier-card:hover{transform:translateY(-8px)}
+.tier-card.plata{background:linear-gradient(160deg,#0D141E,#111824);border:1px solid rgba(158,180,204,.25);box-shadow:0 4px 40px rgba(0,0,0,.5)}
+.tier-card.plata:hover{box-shadow:0 16px 60px rgba(158,180,204,.12),0 4px 20px rgba(0,0,0,.7)}
+.plata .tier-top{background:linear-gradient(135deg,rgba(158,180,204,.12),rgba(158,180,204,.04))}
+.plata .tier-badge{background:linear-gradient(135deg,#7A96B0,#9EB4CC);color:#05080D}
+.plata .tier-icon-ring{border-color:rgba(158,180,204,.35);box-shadow:0 0 24px rgba(158,180,204,.1)}
+.plata .tier-price-num{color:var(--silver)}
+.plata .tier-btn{background:linear-gradient(135deg,#7A96B0,#5A7898);color:#fff;box-shadow:0 4px 20px rgba(90,120,152,.3)}
+.plata .accent-line{background:linear-gradient(90deg,transparent,rgba(158,180,204,.6),transparent)}
+.plata .feature-dot{color:var(--silver)}
+.tier-card.oro{background:linear-gradient(160deg,#120E04,#161005);border:1px solid rgba(201,148,58,.3);box-shadow:0 4px 40px rgba(0,0,0,.5)}
+.tier-card.oro:hover{box-shadow:0 16px 60px rgba(201,148,58,.15),0 4px 20px rgba(0,0,0,.7)}
+.oro .tier-top{background:linear-gradient(135deg,rgba(201,148,58,.14),rgba(201,148,58,.04))}
+.oro .tier-badge{background:linear-gradient(135deg,#C9943A,#E8B84A);color:#0A0800}
+.oro .tier-icon-ring{border-color:rgba(201,148,58,.4);box-shadow:0 0 30px rgba(201,148,58,.15)}
+.oro .tier-price-num{color:var(--gold-ll)}
+.oro .tier-btn{background:linear-gradient(135deg,#C9943A,#9A6A1A);color:#fff;box-shadow:0 4px 20px rgba(201,148,58,.35)}
+.oro .accent-line{background:linear-gradient(90deg,transparent,rgba(201,148,58,.7),transparent)}
+.oro .feature-dot{color:var(--gold-l)}
+.oro .popular-flag{display:block}
+.tier-card.diamante{background:linear-gradient(160deg,#040E14,#060F18);border:1px solid rgba(91,184,212,.3);box-shadow:0 4px 40px rgba(0,0,0,.5)}
+.tier-card.diamante:hover{box-shadow:0 16px 60px rgba(91,184,212,.15),0 4px 20px rgba(0,0,0,.7)}
+.diamante .tier-top{background:linear-gradient(135deg,rgba(91,184,212,.14),rgba(91,184,212,.04))}
+.diamante .tier-badge{background:linear-gradient(135deg,#3A9EB8,#5BB8D4);color:#020A0E}
+.diamante .tier-icon-ring{border-color:rgba(91,184,212,.4);box-shadow:0 0 30px rgba(91,184,212,.15)}
+.diamante .tier-price-num{color:var(--diamond-l)}
+.diamante .tier-btn{background:linear-gradient(135deg,#3A9EB8,#1A6E88);color:#fff;box-shadow:0 4px 20px rgba(91,184,212,.35)}
+.diamante .accent-line{background:linear-gradient(90deg,transparent,rgba(91,184,212,.7),transparent)}
+.diamante .feature-dot{color:var(--diamond-l)}
+.tier-top{padding:28px 24px 22px;position:relative}
+.accent-line{position:absolute;top:0;left:0;right:0;height:1px}
+.popular-flag{display:none;position:absolute;top:14px;right:14px;font-family:'Barlow Condensed',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:linear-gradient(135deg,#C9943A,#E8B84A);color:#0A0800;padding:4px 10px;border-radius:20px}
+.tier-badge-row{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.tier-badge{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px}
+.tier-icon-ring{width:48px;height:48px;border-radius:50%;border:1.5px solid;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-left:auto;background:rgba(0,0,0,.4)}
+.tier-name{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--white);margin-bottom:4px}
+.tier-tagline{font-size:.78rem;color:var(--gray-l);font-weight:300;font-style:italic;margin-bottom:16px}
+.tier-price-row{display:flex;align-items:baseline;gap:4px;margin-bottom:6px}
+.tier-price-label{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:14px}
+.tier-price-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;line-height:1}
+.tier-price-currency{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:600;color:var(--gray-l);align-self:flex-start;margin-top:6px}
+.tier-price-note{font-size:.7rem;color:var(--gray);font-style:italic;margin-left:4px}
+.tier-body{padding:0 24px 24px}
+.tier-divider{height:1px;background:rgba(255,255,255,.05);margin-bottom:18px}
+.tier-features{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:22px}
+.tier-features li{display:flex;align-items:flex-start;gap:9px;font-size:.82rem;color:var(--gray-l);font-weight:300;line-height:1.4}
+.feature-dot{font-size:.7rem;margin-top:2px;flex-shrink:0}
+.tier-btn{display:block;width:100%;text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:13px;border-radius:6px;border:none;cursor:pointer;text-decoration:none;color:#fff;transition:transform .2s,box-shadow .2s}
+.tier-btn:hover{transform:translateY(-1px)}
+
+/* ── GRUPO GRATIS ── */
+#gratis{background:var(--black)}
+.gratis-card{background:var(--card);border:1px solid rgba(34,158,217,.2);border-radius:18px;overflow:hidden;position:relative;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 8px 60px rgba(0,0,0,.6);max-width:900px;margin:0 auto}
+.gratis-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(34,158,217,.7),rgba(93,192,240,.5),transparent);z-index:1}
+.gc-left{padding:44px 40px;position:relative;display:flex;flex-direction:column;background:linear-gradient(145deg,rgba(8,14,24,.9),rgba(6,10,16,.95))}
+.gc-left::after{content:'';position:absolute;top:0;right:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(34,158,217,.3),transparent)}
+.tg-icon-wrap{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--tg),var(--tg-d));display:flex;align-items:center;justify-content:center;margin-bottom:24px;box-shadow:0 0 32px rgba(34,158,217,.3)}
+.tg-icon-wrap svg{width:34px;height:34px;fill:#fff}
+.gc-title{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:900;color:var(--white);line-height:1.1;margin-bottom:10px}
+.gc-title em{font-style:italic;color:#5DC0F0}
+.gc-desc{font-size:.88rem;color:var(--gray-l);font-weight:300;line-height:1.75;margin-bottom:28px}
+.gc-desc strong{color:var(--white);font-weight:600}
+.gc-perks{display:flex;flex-direction:column;gap:11px;margin-bottom:32px}
+.gc-perk{display:flex;align-items:flex-start;gap:12px}
+.perk-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;margin-top:1px;background:rgba(34,158,217,.1);border:1px solid rgba(34,158,217,.2)}
+.perk-text{display:flex;flex-direction:column;gap:2px}
+.perk-name{font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:700;color:var(--white)}
+.perk-sub{font-size:.75rem;color:var(--gray-l);font-weight:300}
+.free-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.25);color:#5EE090;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:20px}
+.free-dot{width:5px;height:5px;background:#2ECC71;border-radius:50%;box-shadow:0 0 6px #2ECC71}
+.btn-tg{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--tg),var(--tg-d));color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.92rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;padding:14px 28px;border-radius:6px;text-decoration:none;width:100%;justify-content:center;box-shadow:0 0 32px rgba(34,158,217,.35);transition:all .25s}
+.btn-tg:hover{transform:translateY(-2px);box-shadow:0 0 48px rgba(34,158,217,.5)}
+.btn-note{font-size:.68rem;color:var(--gray);font-weight:300;text-align:center;margin-top:10px;font-style:italic}
+.gc-right{padding:44px 36px;background:linear-gradient(145deg,rgba(6,10,16,.7),rgba(4,7,12,.85));display:flex;flex-direction:column;justify-content:center;gap:20px}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mini-stat{background:rgba(26,79,160,.08);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.mini-stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:#5DC0F0;line-height:1;display:block}
+.mini-stat-label{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gray-l);margin-top:4px;display:block}
+.preview-title{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-bottom:12px}
+.tg-chat{display:flex;flex-direction:column;gap:8px}
+.tg-msg{background:rgba(34,158,217,.08);border:1px solid rgba(34,158,217,.15);border-radius:10px;border-bottom-left-radius:3px;padding:11px 14px}
+.tg-msg-sender{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#5DC0F0;margin-bottom:4px}
+.tg-msg-text{font-size:.8rem;color:var(--gray-l);font-weight:300;line-height:1.5}
+.tg-msg-text strong{color:var(--white);font-weight:600}
+.tg-msg-time{font-size:.6rem;color:var(--gray);margin-top:4px;text-align:right}
+.tg-msg.ganado{border-color:rgba(46,204,113,.25);background:rgba(46,204,113,.06)}
+.tg-msg.ganado .tg-msg-sender{color:#5EE090}
+
+/* ── FAQ ── */
+#faq{background:var(--dark)}
+.faq-list{display:flex;flex-direction:column;gap:10px;max-width:780px;margin:0 auto}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .3s}
+.faq-item.open{border-color:rgba(26,79,160,.45)}
+.faq-item.open .faq-q{background:rgba(26,79,160,.06)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;cursor:pointer;gap:16px;transition:background .2s;user-select:none}
+.faq-q-text{font-family:'Barlow Condensed',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:.3px;color:var(--white);line-height:1.3}
+.faq-num{font-family:'Playfair Display',serif;font-size:.85rem;font-weight:400;font-style:italic;color:var(--blue-ll);flex-shrink:0;margin-right:4px;opacity:.7}
+.faq-q-left{display:flex;align-items:center;gap:10px}
+.faq-icon{width:28px;height:28px;border-radius:50%;border:1px solid rgba(26,79,160,.35);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .3s;background:rgba(26,79,160,.08)}
+.faq-icon svg{width:12px;height:12px;stroke:var(--blue-ll);fill:none;stroke-width:2;stroke-linecap:round;transition:transform .3s}
+.faq-item.open .faq-icon{background:rgba(26,79,160,.2);border-color:rgba(26,79,160,.6)}
+.faq-item.open .faq-icon svg{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s}
+.faq-item.open .faq-a{max-height:500px;padding-bottom:22px}
+.faq-a-inner{padding:0 24px;font-size:.88rem;color:var(--gray-l);font-weight:300;line-height:1.8}
+.faq-a-inner strong{color:var(--white);font-weight:600}
+.ftag{display:inline-flex;align-items:center;gap:5px;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin:0 3px}
+.ftag.plata{background:rgba(158,180,204,.12);border:1px solid rgba(158,180,204,.25);color:var(--silver)}
+.ftag.oro{background:rgba(201,148,58,.12);border:1px solid rgba(201,148,58,.25);color:var(--gold-l)}
+.ftag.diamante{background:rgba(91,184,212,.12);border:1px solid rgba(91,184,212,.25);color:var(--diamond)}
+.ftag.garantia{background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.25);color:#5EE090}
+.highlight{display:block;margin-top:10px;padding:12px 16px;background:rgba(26,79,160,.08);border:1px solid var(--border);border-radius:8px;border-left:3px solid var(--blue-l)}
+.faq-steps{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.faq-step{display:flex;align-items:flex-start;gap:12px}
+.faq-step-num{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--blue-l),var(--blue));color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.faq-step-text{font-size:.85rem;color:var(--gray-l);font-weight:300;line-height:1.5;padding-top:2px}
+.faq-step-text strong{color:var(--white)}
+.faq-cta{margin-top:40px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px 32px;text-align:center;position:relative;overflow:hidden;max-width:780px;margin-left:auto;margin-right:auto}
+.faq-cta::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(26,79,160,.6),transparent)}
+.faq-cta-title{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;margin-bottom:6px}
+.faq-cta-desc{font-size:.83rem;color:var(--gray-l);font-weight:300;margin-bottom:18px}
+
+/* ── CONTACTO ── */
+#contacto{background:var(--black)}
+.social-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:32px}
+.social-link{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);color:var(--white);text-decoration:none;padding:14px 28px;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;transition:all .2s}
+.social-link:hover{transform:translateY(-3px)}
+.social-link.tg:hover{border-color:#229ED9;color:#229ED9}
+.social-link.ig:hover{border-color:#E1306C;color:#E1306C}
+.social-link.tw:hover{border-color:var(--white);color:var(--white)}
+
+/* ── FOOTER ── */
+footer{background:#020305;border-top:1px solid var(--border);padding:40px;text-align:center}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--blue-ll);margin-bottom:8px}
+.footer-logo em{font-style:italic}
+.footer-slogan{font-size:.8rem;color:var(--gray);font-style:italic;margin-bottom:12px}
+.footer-note{font-size:.7rem;color:#333;letter-spacing:.5px}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:var(--card2);border:1px solid var(--border);border-radius:16px;padding:36px 32px;max-width:460px;width:100%;position:relative;transform:translateY(16px);transition:transform .3s;overflow:hidden}
+.modal-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(26,79,160,.8),transparent)}
+.modal-overlay.open .modal-box{transform:translateY(0)}
+.modal-close{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--gray);font-size:1.4rem;cursor:pointer;line-height:1;transition:color .2s}
+.modal-close:hover{color:var(--white)}
+.modal-tier-badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px}
+.modal-title{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--white);margin-bottom:6px}
+.modal-sub{font-size:.83rem;color:var(--gray-l);margin-bottom:24px;line-height:1.6;font-style:italic}
+.form-field{display:flex;flex-direction:column;gap:5px;margin-bottom:13px}
+.form-label{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray)}
+.form-input{background:rgba(255,255,255,.04);border:1px solid rgba(26,79,160,.25);border-radius:6px;padding:11px 14px;color:var(--white);font-family:'Barlow',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s}
+.form-input:focus{border-color:rgba(26,79,160,.6)}
+.pay-methods{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+.pay-m{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:4px 10px;font-size:.65rem;font-weight:700;color:var(--gray-l);letter-spacing:1px}
+.modal-submit{display:block;width:100%;margin-top:16px;padding:13px;border-radius:6px;border:none;font-family:'Barlow Condensed',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;color:#fff;transition:all .2s}
+.modal-success{text-align:center;display:none}
+.modal-success.show{display:block}
+.modal-form-wrap.hide{display:none}
+.success-icon{font-size:3.5rem;display:block;margin-bottom:12px}
+.success-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--green);margin-bottom:10px}
+.success-desc{font-size:.85rem;color:var(--gray-l);line-height:1.65;margin-bottom:18px}
+.success-link{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#229ED9,#1a7fa8);color:#fff;padding:11px 24px;border-radius:6px;font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;font-size:.85rem}
+
+/* ── REVEAL / ANIM ── */
+.fu{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.fu.in{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:rgba(3,5,8,.98);padding:24px 20px;border-bottom:1px solid var(--border);gap:20px;z-index:99}
+  section{padding:70px 20px}
+  .gratis-card{grid-template-columns:1fr}
+  .gc-left::after{display:none}
+  .gc-left{padding:32px 24px}
+  .gc-right{padding:28px 24px;border-top:1px solid rgba(34,158,217,.15)}
+  .mini-stats{grid-template-columns:1fr 1fr}
+  .logo-row{flex-direction:column;gap:10px}
+  .logo-text-col{text-align:center}
+  .cupos-box{min-width:0;width:100%;padding:18px 20px}
+  .hero-stats{flex-direction:column}
+  .stat{border-right:none;border-bottom:1px solid rgba(26,79,160,.1);padding:13px 16px}
+  .stat:last-child{border-bottom:none}
+  .how-row{flex-direction:column}
+  .how-step{border-right:none;border-bottom:1px solid var(--border)}
+  .how-step:last-child{border-bottom:none}
+  .tiers-row{flex-direction:column;align-items:center}
+  .tier-card{width:100%;max-width:360px}
+  .modal-box{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#inicio" class="nav-logo">
+    <img src="holtr-removebg-preview.png" alt="Logo">
+    <span class="nav-logo-text">Gol y <em>Cash</em></span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#stakaz">Stakazos</a></li>
+    <li><a href="#resultados">Resultados</a></li>
+    <li><a href="#gratis">Grupo Gratis</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#stakaz" class="nav-cta">Comprar Pick</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="inicio">
+  <canvas id="stadium-canvas"></canvas>
+  <div class="ov-dark"></div><div class="ov-blue"></div><div class="ov-vignette"></div><div class="ov-grid"></div>
+  <canvas id="particles"></canvas>
+  <div class="hero-content">
+    <div class="logo-row fu" id="f0">
+      <div class="logo-ring"><img src="holtr-removebg-preview.png" alt="Gol y Cash Picks"></div>
+      <div class="logo-text-col">
+        <div class="brand-name">Gol y <em>Cash</em> Picks</div>
+        <div class="brand-tag">Información que vale dinero</div>
+      </div>
+    </div>
+    <div class="fu" id="f1" style="margin-bottom:24px">
+      <span class="live-badge"><span class="live-dot"></span>Sistema activo · +2,400 picks verificados</span>
+    </div>
+    <p class="eyebrow fu" id="f2">Picks deportivos premium</p>
+    <h1 class="hero-title fu" id="f3">
+      <span class="t-gol">Gol</span><span class="t-y">&</span><span class="t-cash">Cash</span>
+      <span class="t-picks">Picks</span>
+    </h1>
+    <div class="divider fu" id="f4"><span>Información que vale dinero</span></div>
+    <p class="hero-slogan fu" id="f5">Convierte análisis profesional en <strong>ganancias reales.</strong></p>
+    <p class="hero-sub fu" id="f6">Fútbol &nbsp;·&nbsp; Tenis &nbsp;·&nbsp; NBA &nbsp;·&nbsp; NFL &nbsp;·&nbsp; y más deportes</p>
+    <div class="hero-btns fu" id="f7">
+      <a href="#stakaz" class="btn-vip">⚡ Comprar Stakazo</a>
+      <a href="#gratis" class="btn-free">📲 Picks Gratis</a>
+    </div>
+    <div class="cupos-wrap fu" id="f8">
+      <div class="cupos-box">
+        <div class="cupos-header"><span class="cupos-ping"></span>Cupos VIP disponibles ahora</div>
+        <div class="cupos-counter">
+          <span class="cupos-num" id="cuposNum">25</span>
+          <span class="cupos-sep">de</span>
+          <span class="cupos-tot">25</span>
+        </div>
+        <div class="cupos-sub">cupos por pick · por orden de compra</div>
+        <div class="cupos-track"><div class="cupos-fill" id="cuposFill" style="width:100%"></div></div>
+        <div class="cupos-msg" id="cuposMsg">Todos los cupos disponibles — sé el primero</div>
+      </div>
+    </div>
+    <div class="hero-stats fu" id="f9">
+      <div class="stat"><span class="stat-n" data-target="85" data-suffix="%">0%</span><span class="stat-l">Efectividad</span></div>
+      <div class="stat"><span class="stat-n" data-target="2400" data-suffix="+">0+</span><span class="stat-l">Picks ganados</span></div>
+      <div class="stat"><span class="stat-n" data-target="1200" data-suffix="+">0+</span><span class="stat-l">Miembros</span></div>
+      <div class="stat"><span class="stat-n" data-target="36" data-suffix="m">0m</span><span class="stat-l">Meses activos</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-arr"></div></div>
+  <div class="ticker"><div class="ticker-inner" id="tickerInner"></div></div>
+</section>
+
+<!-- AVISO JUEGO RESPONSABLE -->
+<div style="background:rgba(255,160,50,.06);border-top:1px solid rgba(255,160,50,.2);border-bottom:1px solid rgba(255,160,50,.2);padding:14px 32px;text-align:center">
+  <p style="font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:1.5px;color:rgba(255,190,80,.75);max-width:900px;margin:0 auto">
+    ⚠️ &nbsp;Las apuestas deportivas implican riesgo económico real. Nuestros picks son análisis informativos, no garantías de ganancia. Apuesta solo lo que puedas permitirte perder. Solo mayores de 18 años. &nbsp;·&nbsp; <a href="/juego-responsable.html" style="color:rgba(255,190,80,.9);text-decoration:underline;text-underline-offset:3px">Juego Responsable</a> &nbsp;·&nbsp; <a href="/privacidad.html" style="color:rgba(255,190,80,.9);text-decoration:underline;text-underline-offset:3px">Privacidad</a>
+  </p>
+</div>
+
+<!-- STAKAZ -->
+<section id="stakaz">
+  <span class="sec-label fu">El Pick Premium</span>
+  <h2 class="sec-title fu">El <em>Stakazo</em></h2>
+  <p class="sec-desc fu">Un pick de alto valor vendido individualmente. Precio dinámico según confianza del análisis, momios y stake recomendado.</p>
+  <div class="how-row fu">
+    <div class="how-step"><span class="how-num">01</span><div class="how-label">Elige el tier</div><div class="how-sub">Plata, Oro o Diamante</div></div>
+    <div class="how-step"><span class="how-num">02</span><div class="how-label">Tus datos</div><div class="how-sub">Nombre, teléfono y correo</div></div>
+    <div class="how-step"><span class="how-num">03</span><div class="how-label">Paga</div><div class="how-sub">Seguro con tarjeta o PayPal</div></div>
+    <div class="how-step"><span class="how-num">04</span><div class="how-label">Recibe el pick</div><div class="how-sub">En tu correo al instante</div></div>
+  </div>
+  <div class="tiers-row fu">
+    <!-- PLATA -->
+    <div class="tier-card plata">
+      <div class="tier-top">
+        <div class="accent-line"></div>
+        <div class="tier-badge-row"><span class="tier-badge">Plata</span><div class="tier-icon-ring">🥈</div></div>
+        <div class="tier-name">Pick Confiable</div>
+        <div class="tier-tagline">Análisis sólido, momios accesibles</div>
+        <div class="tier-price-row"><span class="tier-price-currency">$</span><span class="tier-price-num">150</span><span class="tier-price-note">MXN</span></div>
+        <div class="tier-price-label">Precio por pick</div>
+      </div>
+      <div class="tier-body">
+        <div class="tier-divider"></div>
+        <ul class="tier-features">
+          <li><span class="feature-dot">◆</span>Pick deportivo con análisis incluido</li>
+          <li><span class="feature-dot">◆</span>Momios moderados · stake estándar</li>
+          <li><span class="feature-dot">◆</span>Pick exacto revelado tras la compra</li>
+          <li><span class="feature-dot">◆</span>Garantía de reposición si pierde</li>
+        </ul>
+        <button class="tier-btn" onclick="openModal('plata','Pick Confiable','🥈','#7A96B0','#9EB4CC','150','-1003594726417')">Comprar Stakazo Plata</button>
+      </div>
+    </div>
+    <!-- ORO -->
+    <div class="tier-card oro">
+      <div class="tier-top">
+        <div class="accent-line"></div>
+        <span class="popular-flag">⭐ Más vendido</span>
+        <div class="tier-badge-row"><span class="tier-badge">Oro</span><div class="tier-icon-ring">🥇</div></div>
+        <div class="tier-name">Pick Premium</div>
+        <div class="tier-tagline">Alta confianza, momios con valor real</div>
+        <div class="tier-price-row"><span class="tier-price-currency">$</span><span class="tier-price-num">250</span><span class="tier-price-note">MXN</span></div>
+        <div class="tier-price-label">Precio por pick</div>
+      </div>
+      <div class="tier-body">
+        <div class="tier-divider"></div>
+        <ul class="tier-features">
+          <li><span class="feature-dot">◆</span>Análisis estadístico profundo</li>
+          <li><span class="feature-dot">◆</span>Momios con valor esperado positivo</li>
+          <li><span class="feature-dot">◆</span>Stake sugerido elevado</li>
+          <li><span class="feature-dot">◆</span>Pick + razonamiento completo</li>
+          <li><span class="feature-dot">◆</span>Garantía de reposición si pierde</li>
+        </ul>
+        <button class="tier-btn" onclick="openModal('oro','Pick Premium','🥇','#C9943A','#E8B84A','250','-1003745608344')">Comprar Stakazo Oro</button>
+      </div>
+    </div>
+    <!-- DIAMANTE -->
+    <div class="tier-card diamante">
+      <div class="tier-top">
+        <div class="accent-line"></div>
+        <div class="tier-badge-row"><span class="tier-badge">Diamante</span><div class="tier-icon-ring">💎</div></div>
+        <div class="tier-name">Pick Elite</div>
+        <div class="tier-tagline">Máxima confianza, cuota excepcional</div>
+        <div class="tier-price-row"><span class="tier-price-currency">$</span><span class="tier-price-num">300</span><span class="tier-price-note">MXN</span></div>
+        <div class="tier-price-label">Precio por pick</div>
+      </div>
+      <div class="tier-body">
+        <div class="tier-divider"></div>
+        <ul class="tier-features">
+          <li><span class="feature-dot">◆</span>Máxima confianza del analista</li>
+          <li><span class="feature-dot">◆</span>Momios altos, alta probabilidad real</li>
+          <li><span class="feature-dot">◆</span>Stake máximo recomendado</li>
+          <li><span class="feature-dot">◆</span>Análisis + alternativas de casa</li>
+          <li><span class="feature-dot">◆</span>Garantía de reposición si pierde</li>
+        </ul>
+        <button class="tier-btn" onclick="openModal('diamante','Pick Elite','💎','#3A9EB8','#5BB8D4','300','-1003706690044')">Comprar Stakazo Diamante</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section id="resultados" style="background:var(--black)">
+  <span class="sec-label fu">Transparencia total</span>
+  <h2 class="sec-title fu">Resultados <em style="color:var(--green)">Reales</em></h2>
+  <p class="sec-desc fu">Cada pick documentado. Sin editar. Sin ocultar. Resultados verificados de los últimos días.</p>
+
+  <!-- STATS -->
+  <div class="fu" style="display:flex;justify-content:center;gap:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;backdrop-filter:blur(14px);background:rgba(3,5,8,.6);margin-bottom:52px;max-width:700px;margin-left:auto;margin-right:auto">
+    <div style="flex:1;padding:20px 16px;text-align:center;border-right:1px solid var(--border)">
+      <span class="stat-n" data-target="6" data-suffix="">0</span>
+      <span class="stat-l">Picks recientes</span>
+    </div>
+    <div style="flex:1;padding:20px 16px;text-align:center;border-right:1px solid var(--border)">
+      <span class="stat-n" data-target="6" data-suffix="/6" style="background:linear-gradient(145deg,#6EE09A,#2ECC71);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">0/6</span>
+      <span class="stat-l">Ganados</span>
+    </div>
+    <div style="flex:1;padding:20px 16px;text-align:center;border-right:1px solid var(--border)">
+      <span class="stat-n" data-target="100" data-suffix="%" style="background:linear-gradient(145deg,#6EE09A,#2ECC71);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">0%</span>
+      <span class="stat-l">Efectividad</span>
+    </div>
+    <div style="flex:1;padding:20px 16px;text-align:center">
+      <span class="stat-n" data-target="2" data-suffix=" días" style="background:linear-gradient(145deg,#6EE09A,#2ECC71);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">0 días</span>
+      <span class="stat-l">Últimos resultados</span>
+    </div>
+  </div>
+
+  <!-- TICKETS -->
+  <div class="fu" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;max-width:1100px;margin:0 auto">
+
+    <div style="background:var(--card);border-radius:12px;overflow:hidden;border:1px solid rgba(46,204,113,.15);transition:transform .3s,box-shadow .3s" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:linear-gradient(135deg,rgba(46,204,113,.15),rgba(26,158,82,.1))">
+        <span style="font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2ECC71">🎾 Tenis · ATP</span>
+        <span style="background:linear-gradient(135deg,#2ECC71,#1a9e52);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px">✓ Ganado</span>
+      </div>
+      <div style="padding:16px">
+        <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:6px">Martineau vs. Ribecai</div>
+        <div style="font-size:.82rem;color:var(--gray-l);font-weight:300;margin-bottom:4px">Matteo Martineau (+1.5)</div>
+        <div style="font-size:.75rem;color:var(--gray);font-style:italic;margin-bottom:12px">Hándicap de Set</div>
+        <div style="display:inline-flex;align-items:center;background:rgba(26,79,160,.15);border:1px solid rgba(26,79,160,.3);color:var(--blue-ll);font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:12px">Resultado: 1:0</div>
+        <div style="border-top:1px dashed rgba(255,255,255,.08);padding-top:12px;display:flex;align-items:center;justify-content:space-between">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:1.5px;color:var(--gray);text-transform:uppercase">25/03 · 07:30</span>
+          <div style="text-align:right"><div style="font-size:.6rem;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase">Momio</div><div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:#2ECC71;line-height:1">1.44</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--card);border-radius:12px;overflow:hidden;border:1px solid rgba(46,204,113,.15);transition:transform .3s" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:linear-gradient(135deg,rgba(46,204,113,.15),rgba(26,158,82,.1))">
+        <span style="font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2ECC71">🎾 Tenis · ATP</span>
+        <span style="background:linear-gradient(135deg,#2ECC71,#1a9e52);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px">✓ Ganado</span>
+      </div>
+      <div style="padding:16px">
+        <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:6px">Butvilas vs. De Jong</div>
+        <div style="font-size:.82rem;color:var(--gray-l);font-weight:300;margin-bottom:4px">Edas Butvilas</div>
+        <div style="font-size:.75rem;color:var(--gray);font-style:italic;margin-bottom:12px">Ganador del partido</div>
+        <div style="display:inline-flex;align-items:center;background:rgba(26,79,160,.15);border:1px solid rgba(26,79,160,.3);color:var(--blue-ll);font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:12px">Resultado: 2:1</div>
+        <div style="border-top:1px dashed rgba(255,255,255,.08);padding-top:12px;display:flex;align-items:center;justify-content:space-between">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:1.5px;color:var(--gray);text-transform:uppercase">25/03 · 05:40</span>
+          <div style="text-align:right"><div style="font-size:.6rem;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase">Momio</div><div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:#2ECC71;line-height:1">+240</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--card);border-radius:12px;overflow:hidden;border:1px solid rgba(46,204,113,.15);transition:transform .3s" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:linear-gradient(135deg,rgba(46,204,113,.15),rgba(26,158,82,.1))">
+        <span style="font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2ECC71">🏀 NBA</span>
+        <span style="background:linear-gradient(135deg,#2ECC71,#1a9e52);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px">✓ Ganado</span>
+      </div>
+      <div style="padding:16px">
+        <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:6px">DEN Nuggets @ PHX Suns</div>
+        <div style="font-size:.82rem;color:var(--gray-l);font-weight:300;margin-bottom:4px">DEN Nuggets</div>
+        <div style="font-size:.75rem;color:var(--gray);font-style:italic;margin-bottom:12px">Ganador (incl. prórroga)</div>
+        <div style="display:inline-flex;align-items:center;background:rgba(26,79,160,.15);border:1px solid rgba(26,79,160,.3);color:var(--blue-ll);font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:12px">Resultado: 125:123</div>
+        <div style="border-top:1px dashed rgba(255,255,255,.08);padding-top:12px;display:flex;align-items:center;justify-content:space-between">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:1.5px;color:var(--gray);text-transform:uppercase">24/03 · 21:00</span>
+          <div style="text-align:right"><div style="font-size:.6rem;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase">Momio</div><div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:#2ECC71;line-height:1">1.74</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--card);border-radius:12px;overflow:hidden;border:1px solid rgba(46,204,113,.15);transition:transform .3s" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:linear-gradient(135deg,rgba(46,204,113,.15),rgba(26,158,82,.1))">
+        <span style="font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2ECC71">🎾 Tenis · ATP</span>
+        <span style="background:linear-gradient(135deg,#2ECC71,#1a9e52);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px">✓ Ganado</span>
+      </div>
+      <div style="padding:16px">
+        <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:6px">Michelsen vs. Sinner</div>
+        <div style="font-size:.82rem;color:var(--gray-l);font-weight:300;margin-bottom:4px">Más de 0.5 breaks (Michelsen)</div>
+        <div style="font-size:.75rem;color:var(--gray);font-style:italic;margin-bottom:12px">Total de Breaks</div>
+        <div style="display:inline-flex;align-items:center;background:rgba(26,79,160,.15);border:1px solid rgba(26,79,160,.3);color:var(--blue-ll);font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:12px">Resultado: 0:2</div>
+        <div style="border-top:1px dashed rgba(255,255,255,.08);padding-top:12px;display:flex;align-items:center;justify-content:space-between">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:1.5px;color:var(--gray);text-transform:uppercase">24/03 · 15:02</span>
+          <div style="text-align:right"><div style="font-size:.6rem;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase">Momio</div><div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:#2ECC71;line-height:1">+120</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--card);border-radius:12px;overflow:hidden;border:1px solid rgba(46,204,113,.15);transition:transform .3s" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:linear-gradient(135deg,rgba(46,204,113,.15),rgba(26,158,82,.1))">
+        <span style="font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2ECC71">⚽ Fútbol · Argentina</span>
+        <span style="background:linear-gradient(135deg,#2ECC71,#1a9e52);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px">✓ Ganado</span>
+      </div>
+      <div style="padding:16px">
+        <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:6px">Chaco For Ever vs. Godoy Cruz</div>
+        <div style="font-size:.82rem;color:var(--gray-l);font-weight:300;margin-bottom:4px">Empate</div>
+        <div style="font-size:.75rem;color:var(--gray);font-style:italic;margin-bottom:12px">1X2</div>
+        <div style="display:inline-flex;align-items:center;background:rgba(26,79,160,.15);border:1px solid rgba(26,79,160,.3);color:var(--blue-ll);font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:12px">Resultado: 1:1</div>
+        <div style="border-top:1px dashed rgba(255,255,255,.08);padding-top:12px;display:flex;align-items:center;justify-content:space-between">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:1.5px;color:var(--gray);text-transform:uppercase">21/03 · 18:00</span>
+          <div style="text-align:right"><div style="font-size:.6rem;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase">Momio</div><div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:#2ECC71;line-height:1">+171</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--card);border-radius:12px;overflow:hidden;border:1px solid rgba(46,204,113,.15);transition:transform .3s" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:linear-gradient(135deg,rgba(46,204,113,.15),rgba(26,158,82,.1))">
+        <span style="font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2ECC71">🎾 Tenis · ATP</span>
+        <span style="background:linear-gradient(135deg,#2ECC71,#1a9e52);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px">✓ Ganado</span>
+      </div>
+      <div style="padding:16px">
+        <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:6px">Atmane vs. Tiafoe</div>
+        <div style="font-size:.82rem;color:var(--gray-l);font-weight:300;margin-bottom:4px">Francis Tiafoe</div>
+        <div style="font-size:.75rem;color:var(--gray);font-style:italic;margin-bottom:12px">Ganador del partido</div>
+        <div style="display:inline-flex;align-items:center;background:rgba(26,79,160,.15);border:1px solid rgba(26,79,160,.3);color:var(--blue-ll);font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:12px">Resultado: 1:2</div>
+        <div style="border-top:1px dashed rgba(255,255,255,.08);padding-top:12px;display:flex;align-items:center;justify-content:space-between">
+          <span style="font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:1.5px;color:var(--gray);text-transform:uppercase">24/03 · 16:14</span>
+          <div style="text-align:right"><div style="font-size:.6rem;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase">Momio</div><div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:#2ECC71;line-height:1">-177</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GRUPO GRATIS -->
+<section id="gratis">
+  <span class="sec-label fu">Sin costo · Sin compromiso</span>
+  <h2 class="sec-title fu">Grupo <em>Gratuito</em></h2>
+  <div class="gratis-card fu">
+    <div class="gc-left">
+      <div class="tg-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
+      </div>
+      <span class="free-tag"><span class="free-dot"></span>100% Gratuito</span>
+      <h3 class="gc-title">Únete a<br><em>Gol y Cash Picks</em></h3>
+      <p class="gc-desc">Canal público de Telegram con <strong>picks gratuitos diarios</strong>, análisis de cada apuesta y alertas de <strong>Stakazos disponibles.</strong></p>
+      <div class="gc-perks">
+        <div class="gc-perk"><div class="perk-icon">🎯</div><div class="perk-text"><span class="perk-name">Picks gratuitos diarios</span><span class="perk-sub">Selecciones del día sin costo</span></div></div>
+        <div class="gc-perk"><div class="perk-icon">📊</div><div class="perk-text"><span class="perk-name">Análisis de cada pick</span><span class="perk-sub">Razonamiento detrás de cada apuesta</span></div></div>
+        <div class="gc-perk"><div class="perk-icon">⚡</div><div class="perk-text"><span class="perk-name">Alertas de Stakazos</span><span class="perk-sub">Sé el primero cuando haya uno disponible</span></div></div>
+      </div>
+      <a href="https://t.me/GyCPicks" target="_blank" class="btn-tg">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
+        Unirme Gratis
+      </a>
+      <p class="btn-note">Sin spam · Sin compromiso · Sal cuando quieras</p>
+    </div>
+    <div class="gc-right">
+      <div class="mini-stats">
+        <div class="mini-stat"><span class="mini-stat-num" data-target="1200" data-suffix="+">0+</span><span class="mini-stat-label">Miembros activos</span></div>
+        <div class="mini-stat"><span class="mini-stat-num" data-target="7" data-suffix="/7">0/7</span><span class="mini-stat-label">Días activos</span></div>
+        <div class="mini-stat"><span class="mini-stat-num" data-target="100" data-suffix="%">0%</span><span class="mini-stat-label">Gratuito</span></div>
+        <div class="mini-stat"><span class="mini-stat-num" data-target="0" data-suffix=" spam">0 spam</span><span class="mini-stat-label">Garantizado</span></div>
+      </div>
+      <div>
+        <div class="preview-title">Vista previa del canal</div>
+        <div class="tg-chat">
+          <div class="tg-msg"><div class="tg-msg-sender">Gol y Cash Picks</div><div class="tg-msg-text">⚽ <strong>Pick del día — Fútbol</strong><br>Análisis completo, momio y stake incluidos.</div><div class="tg-msg-time">Hoy · 10:32 am</div></div>
+          <div class="tg-msg"><div class="tg-msg-sender">Gol y Cash Picks</div><div class="tg-msg-text">⚡ <strong>Stakazo Oro disponible</strong><br>Solo 25 cupos. Entra rápido.</div><div class="tg-msg-time">Hoy · 2:15 pm</div></div>
+          <div class="tg-msg ganado"><div class="tg-msg-sender">✅ Resultado confirmado</div><div class="tg-msg-text"><strong>¡Pick ganado!</strong> Cerró en verde. Resultados con capturas en el canal.</div><div class="tg-msg-time">Hoy · 9:48 pm</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <span class="sec-label fu">Dudas frecuentes</span>
+  <h2 class="sec-title fu">Preguntas <em>Frecuentes</em></h2>
+  <p class="sec-desc fu">Todo lo que necesitas saber antes de comprar tu primer Stakazo.</p>
+  <div class="faq-list fu">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><div class="faq-q-left"><span class="faq-num">01</span><span class="faq-q-text">¿Cómo funciona un Stakazo?</span></div><div class="faq-icon"><svg viewBox="0 0 14 14"><line x1="7" y1="2" x2="7" y2="12"/><line x1="2" y1="7" x2="12" y2="7"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">Un Stakazo es un pick deportivo de alto valor vendido individualmente. Elige el tier — <span class="ftag plata">🥈 Plata</span>, <span class="ftag oro">🥇 Oro</span> o <span class="ftag diamante">💎 Diamante</span> — y completa tu pago. Recibes el pick exacto, momio objetivo, stake recomendado y análisis completo directamente en tu correo.<div class="highlight">El precio varía según la seguridad del análisis, los momios y el stake recomendado.</div></div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><div class="faq-q-left"><span class="faq-num">02</span><span class="faq-q-text">¿Cuánto cuesta un Stakazo?</span></div><div class="faq-icon"><svg viewBox="0 0 14 14"><line x1="7" y1="2" x2="7" y2="12"/><line x1="2" y1="7" x2="12" y2="7"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">El precio es <strong>dinámico</strong> — lo definimos al publicar cada pick según la seguridad del análisis, los momios del mercado y el stake recomendado. Mientras más seguro y con mayor valor esperado, mayor el precio. El precio es visible antes de pagar.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><div class="faq-q-left"><span class="faq-num">03</span><span class="faq-q-text">¿Cómo recibo el pick después de pagar?</span></div><div class="faq-icon"><svg viewBox="0 0 14 14"><line x1="7" y1="2" x2="7" y2="12"/><line x1="2" y1="7" x2="12" y2="7"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">El proceso es sencillo:<div class="faq-steps"><div class="faq-step"><div class="faq-step-num">1</div><div class="faq-step-text">Ingresa tu <strong>teléfono y correo electrónico</strong>.</div></div><div class="faq-step"><div class="faq-step-num">2</div><div class="faq-step-text"><strong>Realiza tu pago</strong> de forma segura con tarjeta.</div></div><div class="faq-step"><div class="faq-step-num">3</div><div class="faq-step-text">Recibes la <strong>invitación al canal privado de Telegram</strong> en tu correo con el pick completo.</div></div></div><div class="highlight">⏱ La invitación llega en minutos. Si no recibes nada, escríbenos a @GyCPicks.</div></div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><div class="faq-q-left"><span class="faq-num">04</span><span class="faq-q-text">¿Qué pasa si el pick pierde?</span></div><div class="faq-icon"><svg viewBox="0 0 14 14"><line x1="7" y1="2" x2="7" y2="12"/><line x1="2" y1="7" x2="12" y2="7"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner"><span class="ftag garantia">✓ Con garantía</span><br><br>Tus Stakazos tienen garantía. Si el pick no resulta ganador, dentro del mismo grupo de Telegram se te proporcionará <strong>otro pick de reposición</strong> sin costo adicional.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><div class="faq-q-left"><span class="faq-num">05</span><span class="faq-q-text">¿Cómo me uno al grupo gratis?</span></div><div class="faq-icon"><svg viewBox="0 0 14 14"><line x1="7" y1="2" x2="7" y2="12"/><line x1="2" y1="7" x2="12" y2="7"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner">Entra a nuestro canal público <strong>@GyCPicks</strong> y únete sin costo. Recibirás picks gratuitos diarios, análisis y alertas de Stakazos. Sin spam, sin compromiso.<div class="highlight">👉 <strong>t.me/GyCPicks</strong></div></div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)"><div class="faq-q-left"><span class="faq-num">06</span><span class="faq-q-text">¿Cuál es la diferencia entre Plata, Oro y Diamante?</span></div><div class="faq-icon"><svg viewBox="0 0 14 14"><line x1="7" y1="2" x2="7" y2="12"/><line x1="2" y1="7" x2="12" y2="7"/></svg></div></div>
+      <div class="faq-a"><div class="faq-a-inner"><span class="ftag plata">🥈 Plata</span> — Pick confiable, momios moderados, stake estándar.<br><br><span class="ftag oro">🥇 Oro</span> — Análisis profundo, momios con valor positivo, stake elevado.<br><br><span class="ftag diamante">💎 Diamante</span> — Máxima confianza, momios altos, stake máximo.<div class="highlight">A mayor tier, mayor confianza — y el precio refleja ese valor.</div></div></div>
+    </div>
+  </div>
+  <div class="faq-cta fu">
+    <div class="faq-cta-title">¿Tienes otra pregunta?</div>
+    <p class="faq-cta-desc">Escríbenos en Telegram, respondemos en menos de una hora.</p>
+    <a href="https://t.me/GyCPicks" target="_blank" class="btn-tg" style="width:auto;display:inline-flex">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
+      Pregúntanos en Telegram
+    </a>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <span class="sec-label fu">Estamos aquí para ti</span>
+  <h2 class="sec-title fu">Contáctanos</h2>
+  <p class="sec-desc fu">¿Tienes preguntas? Escríbenos por cualquier canal. Respondemos en menos de 1 hora.</p>
+  <div class="social-links fu">
+    <a href="https://t.me/GyCPicks" target="_blank" class="social-link tg">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
+      Telegram
+    </a>
+    <a href="https://instagram.com/golycashpicks" target="_blank" class="social-link ig">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      Instagram
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Gol y <em>Cash</em> Picks</div>
+  <div class="footer-slogan">"Información que vale dinero."</div>
+  <div style="display:flex;justify-content:center;gap:24px;margin-bottom:16px;flex-wrap:wrap">
+    <a href="/privacidad.html" style="color:#5A6E84;font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#6A9FD8'" onmouseout="this.style.color='#5A6E84'">Política de Privacidad</a>
+    <a href="/juego-responsable.html" style="color:#5A6E84;font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#2ECC71'" onmouseout="this.style.color='#5A6E84'">Juego Responsable</a>
+    <a href="https://t.me/GyCPicks" target="_blank" style="color:#5A6E84;font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#229ED9'" onmouseout="this.style.color='#5A6E84'">Contacto</a>
+  </div>
+  <div class="footer-note">© 2025 Gol y Cash Picks. Las apuestas deportivas implican riesgo. Apuesta de forma responsable. Solo mayores de 18 años.</div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-form-wrap" id="modalForm">
+      <div class="modal-tier-badge">
+        <span id="mIcon" style="font-size:1.6rem"></span>
+        <span id="mBadge" class="tier-badge" style="font-size:.65rem;padding:4px 12px;border-radius:20px"></span>
+      </div>
+      <div class="modal-title" id="mTitle">Comprar Stakazo</div>
+      <p class="modal-sub">Ingresa tus datos. Al confirmar el pago recibirás el pick en tu correo automáticamente.</p>
+      <div style="background:rgba(26,79,160,.08);border:1px solid rgba(26,79,160,.2);border-radius:8px;padding:12px 16px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between">
+        <span style="font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#5A6E84">Precio del pick</span>
+        <span style="font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:#6A9FD8" id="mPriceDisplay">$—</span>
+      </div>
+      <div class="form-field"><label class="form-label">Nombre completo</label><input type="text" class="form-input" id="mName" placeholder="Tu nombre"></div>
+      <div class="form-field"><label class="form-label">Correo electrónico</label><input type="email" class="form-input" id="mEmail" placeholder="tu@correo.com"></div>
+      <div class="form-field"><label class="form-label">Teléfono</label><input type="text" class="form-input" id="mPhone" placeholder="+52 123 456 7890"></div>
+      <div class="form-field" style="display:none"><label class="form-label">Precio (MXN)</label><input type="number" class="form-input" id="mPrice" placeholder="Precio del pick" min="1"></div>
+      <input type="hidden" id="mTier" value="">
+      <input type="hidden" id="mChannelId" value="-1003850277689">
+      <div class="pay-methods"><span class="pay-m">VISA</span><span class="pay-m">MC</span><span class="pay-m">AMEX</span><span class="pay-m">🔒 SSL</span></div>
+      <button class="modal-submit" id="modalSubmit" onclick="processPayment()">🔒 Pagar y recibir pick</button>
+      <div style="color:#ff6b6b;font-size:.8rem;margin-top:8px;text-align:center;display:none" id="modalError"></div>
+    </div>
+    <div class="modal-success" id="modalSuccess">
+      <span class="success-icon">🎉</span>
+      <div class="success-title">¡Redirigiendo a pago!</div>
+      <p class="success-desc">Serás redirigido a la página de pago seguro. Al completar, recibirás el pick en tu correo automáticamente.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CONFIG DINÁMICA ──
+(async function loadConfig() {
+  try {
+    const res = await fetch('/api/get-config');
+    if (!res.ok) return;
+    const cfg = await res.json();
+
+    // Actualizar precios y canales dinámicamente
+    const tiers = ['plata', 'oro', 'diamante'];
+    tiers.forEach(tier => {
+      const data = cfg[tier];
+      if (!data) return;
+
+      // Actualizar precio visible en card
+      const priceEl = document.querySelector(`.tier-card.${tier} .tier-price-num`);
+      if (priceEl) priceEl.textContent = data.precio;
+
+      // Actualizar botón con precio y canal
+      const btn = document.querySelector(`.tier-card.${tier} .tier-btn`);
+      if (btn) {
+        const icons = {plata:'🥈',oro:'🥇',diamante:'💎'};
+        const names = {plata:'Pick Confiable',oro:'Pick Premium',diamante:'Pick Elite'};
+        const c1 = {plata:'#7A96B0',oro:'#C9943A',diamante:'#3A9EB8'};
+        const c2 = {plata:'#9EB4CC',oro:'#E8B84A',diamante:'#5BB8D4'};
+        btn.setAttribute('onclick', `openModal('${tier}','${names[tier]}','${icons[tier]}','${c1[tier]}','${c2[tier]}','${data.precio}','${data.channelId}')`);
+
+        // Si está inactivo, deshabilitar botón
+        if (!data.activo) {
+          btn.textContent = 'No disponible';
+          btn.style.opacity = '0.4';
+          btn.style.cursor = 'not-allowed';
+          btn.setAttribute('onclick', 'return false');
+        }
+      }
+
+      // Mostrar deporte/fecha si existen
+      const taglineEl = document.querySelector(`.tier-card.${tier} .tier-tagline`);
+      if (taglineEl && data.deporte) {
+        taglineEl.textContent = data.deporte + (data.fecha ? ' · ' + data.fecha : '');
+      }
+    });
+
+    // Actualizar cupos
+    if (cfg.cupos) {
+      const TOTAL = parseInt(cfg.cupos);
+      document.getElementById('cuposNum').textContent = TOTAL;
+      document.querySelector('.cupos-tot').textContent = TOTAL;
+      document.getElementById('cuposFill').style.width = '100%';
+    }
+
+  } catch(e) {
+    console.log('Config no disponible, usando valores por defecto');
+  }
+})();
+
+// ── TICKER ──
+const picks=['Real Madrid 2-0 Barça — GANADO','Djokovic Over 3.5 sets — GANADO','Lakers +5.5 — GANADO','Man City victoria — GANADO','Parlay 4 picks @8.20 — GANADO','PSG -1.5 handicap — GANADO','Inter BTTS + Over 2.5 — GANADO','Celtics -3.5 — GANADO'];
+const ti=document.getElementById('tickerInner');
+[...picks,...picks].forEach(p=>{const s=document.createElement('span');s.className='ticker-item';s.textContent=p;ti.appendChild(s);});
+
+// ── CUPOS ──
+const TOTAL=25,VENDIDOS=0,DISP=TOTAL-VENDIDOS;
+document.getElementById('cuposNum').textContent=DISP;
+document.getElementById('cuposFill').style.width=(DISP/TOTAL*100)+'%';
+const msg=document.getElementById('cuposMsg');
+if(DISP<=3)msg.textContent='⚡ ¡Solo '+DISP+' cupos!';
+else if(DISP<=8)msg.textContent='🔥 Últimos '+DISP+' cupos disponibles.';
+else if(DISP<TOTAL)msg.textContent='✦ '+DISP+' cupos — reserva el tuyo.';
+else msg.textContent='Todos los cupos disponibles — sé el primero';
+
+// ── HAMBURGER ──
+document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+
+// ── MODAL ──
+function openModal(tier,name,icon,c1,c2,precio,channelId){
+  document.getElementById('mIcon').textContent=icon;
+  const badge=document.getElementById('mBadge');
+  badge.textContent=name;badge.style.background=`linear-gradient(135deg,${c1},${c2})`;
+  badge.style.color=tier==='plata'?'#05080D':tier==='oro'?'#0A0800':'#020A0E';
+  document.getElementById('mTitle').textContent='Comprar Stakazo '+name;
+  document.getElementById('mTier').value=tier;
+  if(precio) document.getElementById('mPrice').value=precio;
+  if(precio) document.getElementById('mPriceDisplay').textContent='$'+precio+' MXN';
+  if(channelId) document.getElementById('mChannelId').value=channelId;
+  const btn=document.getElementById('modalSubmit');
+  btn.style.background=tier==='plata'?'linear-gradient(135deg,#7A96B0,#5A7898)':tier==='oro'?'linear-gradient(135deg,#C9943A,#9A6A1A)':'linear-gradient(135deg,#3A9EB8,#1A6E88)';
+  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('modalForm').classList.remove('hide');
+  document.getElementById('modalSuccess').classList.remove('show');
+  document.getElementById('modalError').style.display='none';
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+document.getElementById('modalOverlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+
+async function processPayment(){
+  const name=document.getElementById('mName').value.trim();
+  const email=document.getElementById('mEmail').value.trim();
+  const phone=document.getElementById('mPhone').value.trim();
+  const price=parseFloat(document.getElementById('mPrice').value);
+  const tier=document.getElementById('mTier').value;
+  const channelId=document.getElementById('mChannelId').value;
+  const errEl=document.getElementById('modalError');
+  errEl.style.display='none';
+  if(!name||!email||!phone||!price){errEl.textContent='Por favor completa todos los campos.';errEl.style.display='block';return;}
+  const btn=document.getElementById('modalSubmit');
+  btn.disabled=true;btn.textContent='Procesando...';
+  try{
+    const res=await fetch('/api/create-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tier,price,channelChatId:channelId,customerName:name,customerEmail:email,customerPhone:phone})});
+    const data=await res.json();
+    if(data.url){document.getElementById('modalForm').classList.add('hide');document.getElementById('modalSuccess').classList.add('show');setTimeout(()=>{window.location.href=data.url;},1500);}
+    else throw new Error(data.error||'Error desconocido');
+  }catch(e){errEl.textContent='❌ Error: '+e.message;errEl.style.display='block';btn.disabled=false;btn.textContent='🔒 Pagar y recibir pick';}
+}
+
+// ── FAQ ──
+function toggleFaq(btn){const item=btn.parentElement;const isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));if(!isOpen)item.classList.add('open');}
+
+// ── STADIUM ──
+(function(){
+  const c=document.getElementById('stadium-canvas'),ctx=c.getContext('2d');
+  function resize(){c.width=window.innerWidth;c.height=window.innerHeight;draw();}
+  function draw(){
+    const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);
+    const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#020408');sky.addColorStop(.55,'#04080F');sky.addColorStop(1,'#060C18');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='rgba(3,5,10,0.97)';ctx.beginPath();ctx.moveTo(0,H*.58);ctx.lineTo(0,H*.32);ctx.bezierCurveTo(W*.15,H*.16,W*.36,H*.09,W*.5,H*.08);ctx.bezierCurveTo(W*.64,H*.09,W*.85,H*.16,W,H*.32);ctx.lineTo(W,H*.58);ctx.closePath();ctx.fill();
+    [.07,.18,.30,.41,.50,.59,.70,.82,.93].forEach(lx=>{const t=lx<.5?lx:1-lx,ly=H*(.32-t*.18);const go=ctx.createRadialGradient(lx*W,ly,0,lx*W,ly,W*.09);go.addColorStop(0,'rgba(26,58,120,0.22)');go.addColorStop(1,'rgba(10,28,70,0)');ctx.fillStyle=go;ctx.beginPath();ctx.arc(lx*W,ly,W*.09,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(210,230,255,0.9)';ctx.beginPath();ctx.arc(lx*W,ly,2,0,Math.PI*2);ctx.fill();});
+    const pY=H*.60,pitch=ctx.createLinearGradient(0,pY,0,H);pitch.addColorStop(0,'rgba(4,14,35,0.9)');pitch.addColorStop(1,'rgba(2,5,12,1)');ctx.fillStyle=pitch;ctx.beginPath();ctx.ellipse(W/2,pY,W*.72,H*.12,0,Math.PI,Math.PI*2);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+    const ag=ctx.createRadialGradient(W/2,H*.48,0,W/2,H*.48,W*.5);ag.addColorStop(0,'rgba(10,22,40,0.12)');ag.addColorStop(1,'rgba(10,22,40,0)');ctx.fillStyle=ag;ctx.fillRect(0,0,W,H);
+  }
+  window.addEventListener('resize',resize);resize();
+})();
+
+// ── PARTICLES ──
+(function(){
+  const c=document.getElementById('particles'),ctx=c.getContext('2d');let pts=[];
+  function resize(){c.width=window.innerWidth;c.height=window.innerHeight;init();}
+  function init(){pts=[];const N=Math.min(55,Math.floor(c.width*c.height/16000));for(let i=0;i<N;i++)pts.push(mk());}
+  function mk(){const t=Math.random();return{x:Math.random()*c.width,y:c.height+10,vy:-(0.18+Math.random()*.45),vx:(Math.random()-.5)*.2,r:t>.6?(0.8+Math.random()*1.4):(0.4+Math.random()*.7),life:0,maxLife:200+Math.random()*350,col:t>.6?[26,79,160]:t>.3?[46,111,204]:[106,159,216]};}
+  function frame(){ctx.clearRect(0,0,c.width,c.height);pts.forEach((p,i)=>{p.life++;p.x+=p.vx;p.y+=p.vy;const pr=p.life/p.maxLife,a=pr<.15?(pr/.15)*.45:pr>.75?((1-pr)/.25)*.45:.45;ctx.fillStyle=`rgba(${p.col[0]},${p.col[1]},${p.col[2]},${a})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();if(p.life>=p.maxLife||p.y<-10)pts[i]=mk();});requestAnimationFrame(frame);}
+  window.addEventListener('resize',resize);resize();frame();
+})();
+
+// ── FADE IN ──
+['f0','f1','f2','f3','f4','f5','f6','f7','f8','f9'].forEach((id,i)=>{const el=document.getElementById(id);if(el)setTimeout(()=>el.classList.add('in'),160+i*110);});
+
+// ── REVEAL ──
+const ro=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*80);ro.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.fu').forEach(el=>ro.observe(el));
+
+// ── COUNTERS ──
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,target=parseInt(el.dataset.target),suffix=el.dataset.suffix||'';let cur=0;const step=Math.max(1,target)/(1600/16);const t=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(t);}el.textContent=Math.floor(cur)+suffix;},16);io.unobserve(el);});},{threshold:.5});
+document.querySelectorAll('[data-target]').forEach(el=>io.observe(el));
+
+// ── NAV SCROLL ──
+window.addEventListener('scroll',()=>{document.querySelector('nav').style.background=window.scrollY>50?'rgba(3,5,8,.98)':'rgba(3,5,8,.92)';});
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Pago exitoso! — Gol y Cash Picks</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#060A10;color:#EEF2F8;font-family:'Barlow Condensed',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:#0A0F1A;border:1px solid rgba(26,79,160,.3);border-radius:18px;padding:52px 40px;max-width:480px;width:100%;text-align:center;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(46,204,113,.8),transparent)}
+.icon{font-size:4rem;margin-bottom:20px;display:block}
+.title{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:#2ECC71;margin-bottom:10px}
+.desc{font-size:.95rem;color:#8AA0B8;font-weight:300;line-height:1.75;margin-bottom:20px}
+.desc strong{color:#EEF2F8}
+.status{background:rgba(26,79,160,.1);border:1px solid rgba(26,79,160,.25);border-left:3px solid #2E6FCC;border-radius:8px;padding:14px 18px;font-size:.85rem;color:#A8C4E8;line-height:1.6;margin-bottom:24px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#229ED9,#1A7FA8);color:#fff;font-size:.9rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:13px 28px;border-radius:5px;text-decoration:none;margin-top:8px}
+.spinner{display:inline-block;width:20px;height:20px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin 0.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="icon" id="icon">⏳</span>
+  <div class="title" id="title">Procesando...</div>
+  <p class="desc" id="desc">Estamos verificando tu pago y preparando tu acceso.</p>
+  <div class="status" id="status">
+    <span class="spinner"></span> Conectando con Telegram...
+  </div>
+  <div id="btnWrap"></div>
+</div>
+
+<script>
+async function processSuccess() {
+  const params = new URLSearchParams(window.location.search);
+  const sessionId = params.get("session_id");
+
+  // Evitar llamadas duplicadas con el mismo session_id
+  const alreadyProcessed = localStorage.getItem('gyc_processed_' + sessionId);
+  if (alreadyProcessed) {
+    document.getElementById("icon").textContent = "✅";
+    document.getElementById("title").textContent = "¡Ya procesado!";
+    document.getElementById("desc").textContent = "Este pago ya fue procesado. Revisa tu correo o Telegram para el link de acceso.";
+    document.getElementById("status").textContent = "Si no lo recibes, escríbenos a @GyCPicks";
+    document.getElementById("btnWrap").innerHTML = '<a href="https://t.me/GyCPicks" class="btn">Contactar soporte</a>';
+    return;
+  }
+
+  if (!sessionId) {
+    document.getElementById("icon").textContent = "❌";
+    document.getElementById("title").textContent = "Error";
+    document.getElementById("desc").textContent = "No se encontró la sesión de pago.";
+    document.getElementById("status").textContent = "Contáctanos en @GyCPicks";
+    return;
+  }
+
+  try {
+    const res = await fetch("/api/send-invite", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessionId })
+    });
+    const data = await res.json();
+
+    if (data.ok) {
+      localStorage.setItem('gyc_processed_' + sessionId, '1');
+      document.getElementById("icon").textContent = "🎉";
+      document.getElementById("title").style.color = "#2ECC71";
+      document.getElementById("title").textContent = "¡Stakazo desbloqueado!";
+      document.getElementById("desc").innerHTML = "Tu pago fue confirmado. <strong>Recibirás la invitación al canal de Telegram en los próximos minutos.</strong>";
+      document.getElementById("status").textContent = "✅ Notificación enviada — revisa tu Telegram o correo.";
+      document.getElementById("btnWrap").innerHTML = '<a href="https://t.me/GyCPicks" class="btn">Ir al canal gratuito</a>';
+    } else {
+      throw new Error(data.error || "Error desconocido");
+    }
+  } catch (err) {
+    document.getElementById("icon").textContent = "⚠️";
+    document.getElementById("title").textContent = "Pago recibido";
+    document.getElementById("desc").textContent = "Tu pago fue procesado. Escríbenos para recibir tu acceso.";
+    document.getElementById("status").textContent = "Contáctanos en @GyCPicks con tu comprobante de pago.";
+    document.getElementById("btnWrap").innerHTML = '<a href="https://t.me/GyCPicks" class="btn">Contactar soporte</a>';
+  }
+}
+
+processSuccess();
+</script>
+</body>
+</html>

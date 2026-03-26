@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prueba de pago — Gol y Cash Picks</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#060A10;color:#EEF2F8;font-family:'Barlow',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.card{background:#0A0F1A;border:1px solid rgba(26,79,160,.3);border-radius:16px;padding:40px;max-width:460px;width:100%;position:relative;overflow:hidden}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(26,79,160,.8),transparent)}
+.title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;margin-bottom:6px;text-align:center}
+.title em{font-style:italic;color:#6A9FD8}
+.subtitle{font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#5A6E84;text-align:center;margin-bottom:32px}
+.test-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,200,0,.1);border:1px solid rgba(255,200,0,.3);color:#FFD700;font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin:0 auto 24px;display:flex;justify-content:center;width:fit-content}
+.field{margin-bottom:14px}
+.label{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#5A6E84;display:block;margin-bottom:5px}
+.input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(26,79,160,.25);border-radius:6px;padding:11px 14px;color:#EEF2F8;font-family:'Barlow',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s}
+.input:focus{border-color:rgba(26,79,160,.6)}
+select.input{cursor:pointer}
+.btn{display:block;width:100%;margin-top:20px;padding:14px;border-radius:6px;border:none;font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;color:#fff;background:linear-gradient(135deg,#1A4FA0,#2E6FCC);box-shadow:0 0 28px rgba(26,79,160,.4);transition:all .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(26,79,160,.6)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.card-test{background:rgba(26,79,160,.06);border:1px solid rgba(26,79,160,.2);border-radius:8px;padding:14px;margin-top:16px;font-size:.78rem;color:#8AA0B8;line-height:1.6}
+.card-test strong{color:#A8C4E8}
+.error{color:#ff6b6b;font-size:.8rem;margin-top:10px;text-align:center;display:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="title">Gol y <em>Cash</em> Picks</div>
+  <div class="subtitle">Página de prueba de pago</div>
+  <div class="test-badge">⚠️ Modo prueba — Sandbox</div>
+
+  <div class="field">
+    <label class="label">Nombre completo</label>
+    <input type="text" class="input" id="name" placeholder="Tu nombre" value="Cliente Prueba">
+  </div>
+  <div class="field">
+    <label class="label">Correo electrónico</label>
+    <input type="email" class="input" id="email" placeholder="tu@correo.com" value="prueba@golycash.com">
+  </div>
+  <div class="field">
+    <label class="label">Teléfono</label>
+    <input type="text" class="input" id="phone" placeholder="+52 123 456 7890" value="+52 123 456 7890">
+  </div>
+  <div class="field">
+    <label class="label">Tier del Stakazo</label>
+    <select class="input" id="tier">
+      <option value="plata">🥈 Plata — Pick Confiable</option>
+      <option value="oro" selected>🥇 Oro — Pick Premium</option>
+      <option value="diamante">💎 Diamante — Pick Elite</option>
+    </select>
+  </div>
+  <div class="field">
+    <label class="label">Precio (MXN)</label>
+    <input type="number" class="input" id="price" value="199" min="1">
+  </div>
+
+  <button class="btn" id="payBtn" onclick="startPayment()">⚡ Iniciar pago de prueba</button>
+  <div class="error" id="errorMsg"></div>
+
+  <div class="card-test">
+    <strong>Tarjeta de prueba Stripe:</strong><br>
+    Número: <strong>4242 4242 4242 4242</strong><br>
+    Fecha: cualquier fecha futura · CVV: cualquier número
+  </div>
+</div>
+
+<script>
+async function startPayment() {
+  const btn = document.getElementById('payBtn');
+  const err = document.getElementById('errorMsg');
+  err.style.display = 'none';
+  btn.disabled = true;
+  btn.textContent = 'Procesando...';
+
+  const payload = {
+    tier: document.getElementById('tier').value,
+    price: parseFloat(document.getElementById('price').value),
+    channelChatId: '-1003850277689', // Canal de prueba
+    customerName: document.getElementById('name').value,
+    customerEmail: document.getElementById('email').value,
+    customerPhone: document.getElementById('phone').value
+  };
+
+  try {
+    const res = await fetch('/api/create-payment', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.url) {
+      window.location.href = data.url;
+    } else {
+      throw new Error(data.error || 'Error desconocido');
+    }
+  } catch (e) {
+    err.textContent = '❌ Error: ' + e.message;
+    err.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = '⚡ Iniciar pago de prueba';
+  }
+}
+</script>
+</body>
+</html>

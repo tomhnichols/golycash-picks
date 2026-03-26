@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Gol y Cash Picks</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#030508;--dark:#060A10;--card:#0A0F1A;--card2:#0D1420;
+  --blue:#1A4FA0;--blue-l:#2E6FCC;--blue-ll:#6A9FD8;--blue-lll:#A8C4E8;
+  --white:#EEF2F8;--gray:#5A6E84;--gray-l:#8AA0B8;
+  --green:#2ECC71;--border:rgba(26,79,160,.18);
+  --gold:#C9943A;--gold-l:#E8B84A;
+  --diamond:#5BB8D4;--silver:#9EB4CC;
+}
+body{background:var(--dark);color:var(--white);font-family:'Barlow',sans-serif;min-height:100vh;padding:0}
+
+/* LOGIN */
+#loginScreen{position:fixed;inset:0;background:var(--dark);display:flex;align-items:center;justify-content:center;z-index:100;padding:24px}
+#loginScreen.hidden{display:none}
+.login-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:48px 36px;max-width:400px;width:100%;text-align:center;position:relative;overflow:hidden}
+.login-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(26,79,160,.8),transparent)}
+.login-icon{font-size:2.5rem;display:block;margin-bottom:16px}
+.login-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;margin-bottom:6px}
+.login-title em{font-style:italic;color:var(--blue-ll)}
+.login-sub{font-size:.82rem;color:var(--gray-l);margin-bottom:28px}
+.login-input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(26,79,160,.25);border-radius:6px;padding:12px 14px;color:var(--white);font-family:'Barlow',sans-serif;font-size:.95rem;outline:none;transition:border-color .2s;text-align:center;letter-spacing:4px;margin-bottom:14px}
+.login-input:focus{border-color:rgba(26,79,160,.6)}
+.login-btn{display:block;width:100%;padding:13px;border-radius:6px;border:none;font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;background:linear-gradient(135deg,var(--blue-l),var(--blue));color:#fff;transition:all .2s}
+.login-btn:hover{transform:translateY(-1px);box-shadow:0 0 28px rgba(26,79,160,.4)}
+.login-error{color:#ff6b6b;font-size:.78rem;margin-top:10px;display:none}
+
+/* ADMIN */
+#adminPanel{display:none;padding:0}
+#adminPanel.show{display:block}
+
+.admin-nav{background:rgba(3,5,8,.95);border-bottom:1px solid var(--border);padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
+.admin-logo{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:var(--white)}
+.admin-logo em{font-style:italic;color:var(--blue-ll)}
+.admin-badge{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:rgba(26,79,160,.2);border:1px solid rgba(26,79,160,.4);color:var(--blue-ll);padding:4px 12px;border-radius:20px}
+.logout-btn{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray);background:none;border:none;cursor:pointer;transition:color .2s}
+.logout-btn:hover{color:var(--white)}
+
+.admin-content{max-width:960px;margin:0 auto;padding:40px 24px}
+
+.admin-section{margin-bottom:48px}
+.admin-sec-title{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.admin-sec-desc{font-size:.82rem;color:var(--gray-l);margin-bottom:24px;font-weight:300}
+
+/* PICK CARDS */
+.picks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+
+.pick-admin-card{background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--border);transition:border-color .2s}
+.pick-admin-card:hover{border-color:rgba(26,79,160,.35)}
+.pick-card-header{padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+.pick-tier-badge{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px}
+.pick-status{font-family:'Barlow Condensed',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:20px}
+.status-active{background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.3);color:var(--green)}
+.status-inactive{background:rgba(90,110,132,.12);border:1px solid rgba(90,110,132,.3);color:var(--gray-l)}
+
+.pick-card-body{padding:0 18px 18px}
+.field-group{margin-bottom:12px}
+.field-label{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gray);display:block;margin-bottom:5px}
+.field-input{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(26,79,160,.2);border-radius:6px;padding:9px 12px;color:var(--white);font-family:'Barlow',sans-serif;font-size:.85rem;outline:none;transition:border-color .2s}
+.field-input:focus{border-color:rgba(26,79,160,.5)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.toggle-wrap{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.toggle-label{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--gray-l)}
+.toggle{position:relative;width:40px;height:22px;cursor:pointer}
+.toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{position:absolute;inset:0;background:rgba(255,255,255,.08);border-radius:11px;transition:background .2s;border:1px solid var(--border)}
+.toggle input:checked + .toggle-track{background:var(--green);border-color:var(--green)}
+.toggle-thumb{position:absolute;top:3px;left:3px;width:14px;height:14px;background:#fff;border-radius:50%;transition:transform .2s}
+.toggle input:checked ~ .toggle-thumb{transform:translateX(18px)}
+
+.save-btn{display:block;width:100%;padding:10px;border-radius:6px;border:none;font-family:'Barlow Condensed',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:4px}
+.save-plata{background:linear-gradient(135deg,#7A96B0,#5A7898);color:#fff}
+.save-oro{background:linear-gradient(135deg,#C9943A,#9A6A1A);color:#fff}
+.save-diamante{background:linear-gradient(135deg,#3A9EB8,#1A6E88);color:#fff}
+.save-btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+
+/* CHANNEL SECTION */
+.channel-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:24px}
+.channel-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+
+/* PREVIEW */
+.preview-box{background:rgba(3,5,8,.6);border:1px solid var(--border);border-radius:10px;padding:20px;margin-top:24px}
+.preview-title{font-family:'Barlow Condensed',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gray);margin-bottom:16px}
+.preview-code{font-family:monospace;font-size:.78rem;color:var(--blue-lll);line-height:1.6;white-space:pre-wrap;word-break:break-all}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--green);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:.82rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:12px 24px;border-radius:8px;z-index:999;transform:translateY(80px);opacity:0;transition:all .3s;box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* COPY BTN */
+.copy-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(26,79,160,.15);border:1px solid rgba(26,79,160,.3);color:var(--blue-ll);font-family:'Barlow Condensed',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:6px 14px;border-radius:6px;cursor:pointer;border-style:solid;transition:all .2s;margin-top:12px}
+.copy-btn:hover{background:rgba(26,79,160,.25)}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <span class="login-icon">🔐</span>
+    <div class="login-title">Gol y <em>Cash</em></div>
+    <p class="login-sub">Panel de administración — acceso restringido</p>
+    <input type="password" class="login-input" id="passwordInput" placeholder="••••••••" onkeydown="if(event.key==='Enter')checkLogin()">
+    <button class="login-btn" onclick="checkLogin()">Entrar</button>
+    <div class="login-error" id="loginError">Contraseña incorrecta</div>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+  <nav class="admin-nav">
+    <div class="admin-logo">Gol y <em>Cash</em> Picks</div>
+    <span class="admin-badge">Panel Admin</span>
+    <button class="logout-btn" onclick="logout()">Cerrar sesión</button>
+  </nav>
+
+  <div class="admin-content">
+
+    <!-- PRECIOS DE STAKAZOS -->
+    <div class="admin-section">
+      <div class="admin-sec-title">💰 Precios de Stakazos</div>
+      <p class="admin-sec-desc">Cambia el precio de cada tier. Activa o desactiva la disponibilidad. Los cambios se guardan localmente y puedes copiar el código para actualizar el sitio.</p>
+
+      <div class="picks-grid">
+
+        <!-- PLATA -->
+        <div class="pick-admin-card">
+          <div class="pick-card-header" style="background:linear-gradient(135deg,rgba(158,180,204,.1),rgba(158,180,204,.04))">
+            <span class="pick-tier-badge" style="background:linear-gradient(135deg,#7A96B0,#9EB4CC);color:#05080D">🥈 Plata</span>
+            <span class="pick-status status-active" id="statusPlata">● Activo</span>
+          </div>
+          <div class="pick-card-body">
+            <div class="toggle-wrap">
+              <label class="toggle">
+                <input type="checkbox" id="activeP" checked onchange="updateStatus('plata')">
+                <div class="toggle-track"></div>
+                <div class="toggle-thumb"></div>
+              </label>
+              <span class="toggle-label">Disponible para compra</span>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Precio (MXN)</label>
+              <input type="number" class="field-input" id="precioP" placeholder="ej: 150" min="1">
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label">Deporte</label>
+                <input type="text" class="field-input" id="deporteP" placeholder="ej: Tenis">
+              </div>
+              <div class="field-group">
+                <label class="field-label">Fecha</label>
+                <input type="date" class="field-input" id="fechaP">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Descripción breve</label>
+              <input type="text" class="field-input" id="descP" placeholder="ej: Pick de alto valor en ATP">
+            </div>
+            <button class="save-btn save-plata" onclick="saveAndCopy('plata')">💾 Guardar Plata</button>
+          </div>
+        </div>
+
+        <!-- ORO -->
+        <div class="pick-admin-card">
+          <div class="pick-card-header" style="background:linear-gradient(135deg,rgba(201,148,58,.1),rgba(201,148,58,.04))">
+            <span class="pick-tier-badge" style="background:linear-gradient(135deg,#C9943A,#E8B84A);color:#0A0800">🥇 Oro</span>
+            <span class="pick-status status-active" id="statusOro">● Activo</span>
+          </div>
+          <div class="pick-card-body">
+            <div class="toggle-wrap">
+              <label class="toggle">
+                <input type="checkbox" id="activeO" checked onchange="updateStatus('oro')">
+                <div class="toggle-track"></div>
+                <div class="toggle-thumb"></div>
+              </label>
+              <span class="toggle-label">Disponible para compra</span>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Precio (MXN)</label>
+              <input type="number" class="field-input" id="precioO" placeholder="ej: 300" min="1">
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label">Deporte</label>
+                <input type="text" class="field-input" id="deporteO" placeholder="ej: NBA">
+              </div>
+              <div class="field-group">
+                <label class="field-label">Fecha</label>
+                <input type="date" class="field-input" id="fechaO">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Descripción breve</label>
+              <input type="text" class="field-input" id="descO" placeholder="ej: Pick premium con alto valor">
+            </div>
+            <button class="save-btn save-oro" onclick="saveAndCopy('oro')">💾 Guardar Oro</button>
+          </div>
+        </div>
+
+        <!-- DIAMANTE -->
+        <div class="pick-admin-card">
+          <div class="pick-card-header" style="background:linear-gradient(135deg,rgba(91,184,212,.1),rgba(91,184,212,.04))">
+            <span class="pick-tier-badge" style="background:linear-gradient(135deg,#3A9EB8,#5BB8D4);color:#020A0E">💎 Diamante</span>
+            <span class="pick-status status-active" id="statusDiamante">● Activo</span>
+          </div>
+          <div class="pick-card-body">
+            <div class="toggle-wrap">
+              <label class="toggle">
+                <input type="checkbox" id="activeD" checked onchange="updateStatus('diamante')">
+                <div class="toggle-track"></div>
+                <div class="toggle-thumb"></div>
+              </label>
+              <span class="toggle-label">Disponible para compra</span>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Precio (MXN)</label>
+              <input type="number" class="field-input" id="precioD" placeholder="ej: 600" min="1">
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label">Deporte</label>
+                <input type="text" class="field-input" id="deporteD" placeholder="ej: Fútbol">
+              </div>
+              <div class="field-group">
+                <label class="field-label">Fecha</label>
+                <input type="date" class="field-input" id="fechaD">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Descripción breve</label>
+              <input type="text" class="field-input" id="descD" placeholder="ej: Pick elite de máxima confianza">
+            </div>
+            <button class="save-btn save-diamante" onclick="saveAndCopy('diamante')">💾 Guardar Diamante</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CANAL DE TELEGRAM POR STAKAZO -->
+    <div class="admin-section">
+      <div class="admin-sec-title">📲 Canales de Telegram</div>
+      <p class="admin-sec-desc">Asigna el Chat ID del canal privado de Telegram para cada tier. El bot enviará la invitación automáticamente a este canal al comprar.</p>
+      <div class="channel-card">
+        <div class="channel-row">
+          <div class="field-group">
+            <label class="field-label">🥈 Canal Plata (Chat ID)</label>
+            <input type="text" class="field-input" id="channelP" placeholder="-100xxxxxxxxxx">
+          </div>
+          <div class="field-group">
+            <label class="field-label">🥇 Canal Oro (Chat ID)</label>
+            <input type="text" class="field-input" id="channelO" placeholder="-100xxxxxxxxxx">
+          </div>
+        </div>
+        <div class="field-group" style="max-width:320px">
+          <label class="field-label">💎 Canal Diamante (Chat ID)</label>
+          <input type="text" class="field-input" id="channelD" placeholder="-100xxxxxxxxxx">
+        </div>
+        <div class="field-group" style="max-width:320px;margin-top:4px">
+          <label class="field-label">⚙️ Cupos disponibles (por pick)</label>
+          <input type="number" class="field-input" id="cuposTotal" placeholder="25" value="25" min="1">
+        </div>
+        <button class="save-btn" style="background:linear-gradient(135deg,var(--blue-l),var(--blue));color:#fff;max-width:280px;margin-top:8px" onclick="saveChannels()">💾 Guardar canales</button>
+      </div>
+    </div>
+
+    <!-- CÓDIGO GENERADO -->
+    <div class="admin-section">
+      <div class="admin-sec-title">📋 Código para actualizar el sitio</div>
+      <p class="admin-sec-desc">Cuando guardes un Stakazo, copia este código y reemplázalo en el <code style="color:var(--blue-ll)">index.html</code> dentro del modal. También puedes enviar el link de compra directamente por Telegram.</p>
+      <div class="preview-box">
+        <div class="preview-title">Configuración actual guardada</div>
+        <div class="preview-code" id="previewCode">// Guarda un Stakazo para ver el código generado aquí</div>
+      </div>
+      <button class="copy-btn" onclick="copyCode()">📋 Copiar código</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const ADMIN_PASS = "gyc2025admin"; // Cambia esta contraseña
+
+function checkLogin() {
+  const pass = document.getElementById('passwordInput').value;
+  if (pass === ADMIN_PASS) {
+    document.getElementById('loginScreen').classList.add('hidden');
+    document.getElementById('adminPanel').classList.add('show');
+    loadSaved();
+  } else {
+    document.getElementById('loginError').style.display = 'block';
+    document.getElementById('passwordInput').value = '';
+  }
+}
+
+function logout() {
+  document.getElementById('loginScreen').classList.remove('hidden');
+  document.getElementById('adminPanel').classList.remove('show');
+  document.getElementById('passwordInput').value = '';
+}
+
+function updateStatus(tier) {
+  const map = {plata:'P', oro:'O', diamante:'D'};
+  const active = document.getElementById('active'+map[tier]).checked;
+  const el = document.getElementById('status'+tier.charAt(0).toUpperCase()+tier.slice(1));
+  el.textContent = active ? '● Activo' : '○ Inactivo';
+  el.className = 'pick-status ' + (active ? 'status-active' : 'status-inactive');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+async function saveAndCopy(tier) {
+  const map = {plata:'P', oro:'O', diamante:'D'};
+  const s = map[tier];
+  const precio = document.getElementById('precio'+s).value;
+  const deporte = document.getElementById('deporte'+s).value;
+  const fecha = document.getElementById('fecha'+s).value;
+  const desc = document.getElementById('desc'+s).value;
+  const active = document.getElementById('active'+s).checked;
+  const channelId = document.getElementById('channel'+s).value || 
+    (tier==='plata'?'-1003594726417':tier==='oro'?'-1003745608344':'-1003706690044');
+
+  if (!precio) { showToast('⚠️ Ingresa el precio'); return; }
+
+  // Guardar en localStorage
+  localStorage.setItem('gyc_' + tier, JSON.stringify({ tier, precio, deporte, fecha, desc, active, channelId }));
+
+  // Guardar en servidor
+  await saveToServer();
+  showToast('✅ ' + tier.charAt(0).toUpperCase()+tier.slice(1) + ' guardado en el sitio');
+}
+
+async function saveToServer() {
+  const map = {plata:'P', oro:'O', diamante:'D'};
+  const config = {};
+  ['plata','oro','diamante'].forEach(tier => {
+    const s = map[tier];
+    config[tier] = {
+      precio: parseInt(document.getElementById('precio'+s).value) || 0,
+      activo: document.getElementById('active'+s).checked,
+      deporte: document.getElementById('deporte'+s).value || '',
+      fecha: document.getElementById('fecha'+s).value || '',
+      desc: document.getElementById('desc'+s).value || '',
+      channelId: document.getElementById('channel'+s).value || 
+        (tier==='plata'?'-1003594726417':tier==='oro'?'-1003745608344':'-1003706690044')
+    };
+  });
+  config.cupos = parseInt(document.getElementById('cuposTotal').value) || 25;
+
+  try {
+    const res = await fetch('/api/admin-save', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ password: ADMIN_PASS, config })
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error);
+  } catch(e) {
+    showToast('⚠️ Error guardando: ' + e.message);
+  }
+}
+
+async function saveChannels() {
+  localStorage.setItem('gyc_channels', JSON.stringify({
+    plata: document.getElementById('channelP').value,
+    oro: document.getElementById('channelO').value,
+    diamante: document.getElementById('channelD').value,
+    cupos: document.getElementById('cuposTotal').value
+  }));
+  await saveToServer();
+  showToast('✅ Canales guardados en el sitio');
+}
+
+function copyCode() {
+  const code = document.getElementById('previewCode').textContent;
+  navigator.clipboard.writeText(code).then(() => showToast('📋 Código copiado'));
+}
+
+async function loadSaved() {
+  // Primero cargar del servidor
+  try {
+    const res = await fetch('/api/get-config');
+    if (res.ok) {
+      const cfg = await res.json();
+      const map = {plata:'P', oro:'O', diamante:'D'};
+      ['plata','oro','diamante'].forEach(tier => {
+        const d = cfg[tier];
+        if (!d) return;
+        const s = map[tier];
+        if (d.precio) document.getElementById('precio'+s).value = d.precio;
+        if (d.deporte) document.getElementById('deporte'+s).value = d.deporte;
+        if (d.fecha) document.getElementById('fecha'+s).value = d.fecha;
+        if (d.desc) document.getElementById('desc'+s).value = d.desc;
+        if (d.channelId) document.getElementById('channel'+s).value = d.channelId;
+        document.getElementById('active'+s).checked = d.activo !== false;
+        updateStatus(tier);
+      });
+      if (cfg.cupos) document.getElementById('cuposTotal').value = cfg.cupos;
+      return;
+    }
+  } catch(e) {}
+
+  // Fallback: cargar de localStorage
+  const map = {plata:'P', oro:'O', diamante:'D'};
+  ['plata','oro','diamante'].forEach(tier => {
+    const saved = localStorage.getItem('gyc_' + tier);
+    if (saved) {
+      const d = JSON.parse(saved);
+      const s = map[tier];
+      if (d.precio) document.getElementById('precio'+s).value = d.precio;
+      if (d.deporte) document.getElementById('deporte'+s).value = d.deporte;
+      if (d.fecha) document.getElementById('fecha'+s).value = d.fecha;
+      if (d.desc) document.getElementById('desc'+s).value = d.desc;
+      if (d.channelId) document.getElementById('channel'+s).value = d.channelId;
+      document.getElementById('active'+s).checked = d.active !== false;
+      updateStatus(tier);
+    }
+  });
+  const ch = localStorage.getItem('gyc_channels');
+  if (ch) {
+    const d = JSON.parse(ch);
+    if (d.plata) document.getElementById('channelP').value = d.plata;
+    if (d.oro) document.getElementById('channelO').value = d.oro;
+    if (d.diamante) document.getElementById('channelD').value = d.diamante;
+    if (d.cupos) document.getElementById('cuposTotal').value = d.cupos;
+  }
+}
+
+document.getElementById('passwordInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkLogin();
+});
+</script>
+</body>
+</html>

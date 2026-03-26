@@ -1,0 +1,29 @@
+═══════════════════════════════════════════════════
+   VARIABLES DE ENTORNO — NETLIFY
+   Site Settings → Environment Variables
+═══════════════════════════════════════════════════
+
+STRIPE_SECRET_KEY
+sk_test_51TEfa41vBIkDKwLONpu5N3Vs3tEHW3h4i8HOK6iY4ads4EXdPSOGXc49bBf6269o61hS0n0laZwSXJzi0g2kAGpI00v22u1bBR
+
+STRIPE_PUBLISHABLE_KEY
+pk_test_51TEfa41vBIkDKwLOlCs33NMEOSEYuJUCEZ4uOTYXVxpp3thKsanoX251NTDwTX4FOg1Wcmo6I71cCzeyvnv7Q1CV00kbYn1XFT
+
+STRIPE_WEBHOOK_SECRET
+(lo obtienes en Stripe → Developers → Webhooks → tu endpoint → Signing secret)
+
+TELEGRAM_BOT_TOKEN
+8685234017:AAG1Sf_CpOE_Si_lOVIYk07N0t0z5DWYl_Q
+
+ADMIN_TELEGRAM_CHAT_ID
+6060847146
+
+SITE_URL
+https://tu-sitio.netlify.app  ← cambia por tu URL real
+
+═══════════════════════════════════════════════════
+   CANAL DE PRUEBA
+═══════════════════════════════════════════════════
+Chat ID canal prueba: -1003850277689
+Usar este ID en el formulario de compra para probar.
+═══════════════════════════════════════════════════
